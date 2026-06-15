@@ -6,27 +6,27 @@ const LOCAL_STORAGE_KEY = 'summer-tracker-v1';
 
 export const DEFAULT_TASKS: Task[] = [
   {
-    id: 'default-coding',
-    name: 'Coding & Learning',
+    id: 'default-learning',
+    name: 'Daily Learning / Skill Development',
     category: 'learning',
-    targetDuration: 180, // 3 hours
+    targetDuration: 60,
     frequency: 'daily',
     isDefault: true
   },
   {
-    id: 'default-portfolio',
-    name: 'Portfolio Work',
+    id: 'default-reading',
+    name: 'Read / Study',
     category: 'learning',
-    targetDuration: 60, // 1 hour
+    targetDuration: 30,
     frequency: 'daily',
     isDefault: true
   },
   {
-    id: 'default-communication',
-    name: 'Communication Challenge',
+    id: 'default-side-project',
+    name: 'Personal Project Work',
     category: 'learning',
-    targetDuration: 120, // 2 hours
-    frequency: [6], // Saturdays
+    targetDuration: 60,
+    frequency: [1, 2, 3, 4, 5], // Mon–Fri
     isDefault: true
   },
   {
@@ -34,7 +34,7 @@ export const DEFAULT_TASKS: Task[] = [
     name: 'Home Workout',
     category: 'fitness',
     targetDuration: 30,
-    frequency: [1, 2, 3, 4, 5, 6], // Mon-Sat (skip Sunday)
+    frequency: [1, 2, 3, 4, 5, 6], // Mon–Sat (skip Sunday)
     isDefault: true
   },
   {
@@ -50,10 +50,11 @@ export const DEFAULT_TASKS: Task[] = [
     name: 'Grooming Routine',
     category: 'grooming',
     targetDuration: 15,
-    frequency: [1, 3, 5], // Mon/Wed/Fri
+    frequency: [1, 3, 5], // Mon / Wed / Fri
     isDefault: true
   }
 ];
+
 
 export const getTodayDateString = (): string => {
   const tzoffset = (new Date()).getTimezoneOffset() * 60000; //offset in milliseconds
@@ -305,11 +306,16 @@ const trackerReducer = (state: TrackerState, action: TrackerAction): TrackerStat
         ...state,
         theme: state.theme === 'light' ? 'dark' : 'light'
       };
-      
     case 'SET_START_DATE':
       return {
         ...state,
         startDate: action.payload
+      };
+    case 'RESTART_PROTOCOL':
+      return {
+        ...state,
+        startDate: action.payload,
+        dayEntries: {}
       };
       
     default:
@@ -379,6 +385,8 @@ export const TrackerProvider: React.FC<{ children: React.ReactNode }> = ({ child
       return {
         dayNumber: dayNum,
         type: 'recovery',
+        splitLabel: 'Active Recovery',
+        quote: 'You have completed the 90-day protocol. Now rest, reflect, and plan what\'s next.',
         exercises: [
           'Congratulations! You have completed the 90-day Summer Growth Protocol.',
           'Focus on full body mobility stretching.',

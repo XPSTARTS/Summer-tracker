@@ -141,6 +141,19 @@ export const Dashboard: React.FC = () => {
           <p className="text-zinc-500 dark:text-zinc-400 mt-1">
             Let's execute today's target items and stay on track.
           </p>
+          <div className="flex items-center gap-4 mt-2">
+            <label className="text-sm font-medium text-zinc-700 dark:text-zinc-300">Start Date:</label>
+            <input
+              type="date"
+              className="px-2 py-1 border border-zinc-200 dark:border-zinc-800 rounded"
+              value={state.startDate}
+              onChange={(e)=> dispatch({type:'SET_START_DATE', payload:e.target.value})}
+            />
+            <button
+              onClick={()=> dispatch({type:'RESTART_PROTOCOL', payload:state.startDate})}
+              className="px-3 py-1 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded hover:bg-amber-500/20"
+            >Restart Protocol</button>
+          </div>
         </div>
         <div className="flex items-center gap-3 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-4 py-2.5 rounded-2xl shadow-sm text-sm self-start md:self-auto">
           <Calendar size={16} className="text-emerald-500" />
@@ -323,11 +336,11 @@ export const Dashboard: React.FC = () => {
 
             <div className="space-y-2">
               <div className="flex items-baseline gap-2">
-                <h3 className="font-heading font-extrabold text-2xl text-zinc-900 dark:text-white capitalize">
-                  {workout.type}
+                <h3 className="font-heading font-extrabold text-2xl text-zinc-900 dark:text-white">
+                  {workout.splitLabel}
                 </h3>
                 <span className="text-xs font-bold text-zinc-400 dark:text-zinc-500">
-                  (Plan Day {dayNum})
+                  (Day {dayNum})
                 </span>
               </div>
               <span className={`inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold uppercase ${
@@ -335,7 +348,7 @@ export const Dashboard: React.FC = () => {
                   ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400' 
                   : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
               }`}>
-                {dayNum <= 30 ? 'Foundation Tier' : dayNum <= 60 ? 'Overload Tier (+20%)' : 'Elite Hard Variations'}
+                {dayNum <= 30 ? 'Foundation Tier' : dayNum <= 60 ? 'Overload Tier' : 'Elite Tier'}
               </span>
             </div>
 

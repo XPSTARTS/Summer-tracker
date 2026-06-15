@@ -19,8 +19,10 @@ export interface DayEntry {
 
 export interface WorkoutDay {
   dayNumber: number; // 1-90
-  type: 'cardio' | 'push' | 'pull-lower' | 'recovery';
+  type: 'upper' | 'lower' | 'cardio' | 'recovery';
+  splitLabel: string; // e.g. "Upper Body", "Lower Body", "Cardio", "Active Recovery"
   exercises: string[];
+  quote: string; // motivational quote specific to this split
 }
 
 export interface TrackerState {
@@ -37,4 +39,5 @@ export type TrackerAction =
   | { type: 'UPDATE_DIET_AND_HEALTH'; payload: { date: string; dietClean?: boolean; waterIntake?: number; calorieIntake?: number } }
   | { type: 'SAVE_JOURNAL'; payload: { date: string; journalWhat: string; journalMissed: string } }
   | { type: 'TOGGLE_THEME' }
-  | { type: 'SET_START_DATE'; payload: string };
+  | { type: 'SET_START_DATE'; payload: string }
+  | { type: 'RESTART_PROTOCOL'; payload: string }; // payload = new start date

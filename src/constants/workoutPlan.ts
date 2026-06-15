@@ -1,16 +1,138 @@
 import type { WorkoutDay } from '../types';
 
+// 7-day repeating split:
+// Slot 0 → Upper Body
+// Slot 1 → Lower Body
+// Slot 2 → Cardio
+// Slot 3 → Upper Body
+// Slot 4 → Lower Body
+// Slot 5 → Cardio
+// Slot 6 → Rest / Active Recovery
+
+const UPPER_QUOTES = [
+  'Push harder than yesterday if you want a different tomorrow.',
+  'Your upper body is a statement. Make it loud.',
+  'Every push-up is a vote for the person you want to become.',
+  'Chest, shoulders, triceps — build them one rep at a time.',
+  'Strength is not given. It is earned, set by set.',
+  'The body achieves what the mind believes. Push up.',
+];
+
+const LOWER_QUOTES = [
+  'Strong legs carry you further than motivation ever will.',
+  'Squats today, mountains tomorrow.',
+  'Your foundation determines your ceiling. Build it well.',
+  'Leg day is every day for those who want to stand tall.',
+  'Don\'t skip the base. Champions are built from the ground up.',
+  'Power starts from the ground — train your roots.',
+];
+
+const CARDIO_QUOTES = [
+  'Run towards the best version of yourself.',
+  'Cardio is the engine. Keep it running.',
+  'When your lungs burn, your fat burns too.',
+  'Endurance is not a gift. It is built breath by breath.',
+  'Your heart gets stronger every time you push through.',
+  'Move fast. Stay hungry. Never quit.',
+];
+
+const RECOVERY_QUOTES = [
+  'Rest is not giving up — it is gearing up.',
+  'Recovery is where growth actually happens.',
+  'Your muscles grow in rest. Honor it.',
+  'Stillness is not laziness. It is strategy.',
+  'Take a breath. You earned it. Come back stronger.',
+  'A champion rests as hard as they train.',
+];
+
+// Exercises per split type (3-4 recommendations each)
+const UPPER_FOUNDATION = [
+  'Push-ups — 3 sets of 10 reps',
+  'Pike Push-ups (shoulders) — 3 sets of 8 reps',
+  'Tricep Dips on chair — 3 sets of 12 reps',
+  'Plank Shoulder Taps — 3 sets of 12 taps',
+];
+
+const UPPER_OVERLOAD = [
+  'Wide Push-ups — 3 sets of 14 reps',
+  'Diamond Push-ups (triceps) — 3 sets of 10 reps',
+  'Pike Push-ups — 3 sets of 12 reps',
+  'Decline Push-ups (feet elevated) — 3 sets of 10 reps',
+];
+
+const UPPER_ELITE = [
+  'Archer Push-ups — 3 sets of 6 per side',
+  'Clap Push-ups — 4 sets of 8 reps',
+  'Pseudo Planche Hold — 3 sets of 20 seconds',
+  'Close-grip Push-ups (slow 3s negative) — 3 sets of 10 reps',
+];
+
+const LOWER_FOUNDATION = [
+  'Air Squats — 3 sets of 15 reps',
+  'Glute Bridges — 3 sets of 15 reps',
+  'Reverse Lunges — 3 sets of 10 reps per leg',
+  'Calf Raises — 3 sets of 20 reps',
+];
+
+const LOWER_OVERLOAD = [
+  'Jump Squats — 3 sets of 12 reps',
+  'Single-Leg Glute Bridges — 3 sets of 12 per leg',
+  'Bulgarian Split Squats — 3 sets of 10 per leg',
+  'Wall Sit — 3 sets of 45 seconds',
+];
+
+const LOWER_ELITE = [
+  'Assisted Pistol Squats — 3 sets of 8 per leg',
+  'Plyometric Lunges — 4 sets of 10 reps',
+  'Nordic Hamstring Curls — 3 sets of 6 reps',
+  'Single-leg Calf Raises — 3 sets of 20 per leg',
+];
+
+const CARDIO_FOUNDATION = [
+  'Steady-pace jog — 20 minutes',
+  'Jumping Jacks — 3 sets of 20 reps',
+  'High Knees — 3 sets of 30 seconds',
+  'Burpees — 3 sets of 8 reps',
+];
+
+const CARDIO_OVERLOAD = [
+  'Interval run: 1 min fast / 1 min walk — 20 minutes',
+  'Mountain Climbers — 3 sets of 25 reps',
+  'Burpees — 3 sets of 12 reps',
+  'Jumping Jacks — 3 sets of 25 reps',
+];
+
+const CARDIO_ELITE = [
+  'HIIT sprints: 30s sprint / 30s rest — 8 rounds',
+  'Burpees — 4 sets of 15 reps',
+  'Mountain Climbers (fast pace) — 4 sets of 30 reps',
+  'Hollow Body Hold — 3 sets of 45 seconds',
+];
+
+const RECOVERY_FOUNDATION = [
+  'Full-body static stretch — 10 minutes',
+  'Deep breathing / box breathing — 5 minutes',
+  'Light walk — 15 minutes',
+];
+
+const RECOVERY_OVERLOAD = [
+  'Yoga flow for mobility — 15 minutes',
+  'Hip & spine mobility exercises — 10 minutes',
+  'Box breathing (4-4-4-4) — 5 minutes',
+];
+
+const RECOVERY_ELITE = [
+  'Foam rolling / massage — 15 minutes',
+  'Deep static stretching — 15 minutes',
+  'Guided mindfulness or meditation — 10 minutes',
+];
+
 export const generateWorkoutPlan = (): WorkoutDay[] => {
   const plan: WorkoutDay[] = [];
-  
+
   for (let day = 1; day <= 90; day++) {
-    // We assume Day 1 is Monday.
-    // 0 = Monday, 1 = Tuesday, 2 = Wednesday, 3 = Thursday, 4 = Friday, 5 = Saturday, 6 = Sunday
-    const dayOfWeekIndex = (day - 1) % 7; 
-    let type: WorkoutDay['type'];
-    let exercises: string[] = [];
-    
-    // Determine progressive overload tier
+    const slot = (day - 1) % 7; // 0-6 within 7-day cycle
+
     let tier: 'foundation' | 'overload' | 'elite';
     if (day <= 30) {
       tier = 'foundation';
@@ -19,110 +141,59 @@ export const generateWorkoutPlan = (): WorkoutDay[] => {
     } else {
       tier = 'elite';
     }
-    
-    // Generate exercises based on type and overload tier
-    if (dayOfWeekIndex === 0 || dayOfWeekIndex === 3) {
+
+    // Quote index cycles through the per-split quote arrays
+    const quoteIdx = Math.floor((day - 1) / 7) % 6;
+
+    let type: WorkoutDay['type'];
+    let splitLabel: string;
+    let exercises: string[];
+    let quote: string;
+
+    if (slot === 0 || slot === 3) {
+      // Upper Body days
+      type = 'upper';
+      splitLabel = 'Upper Body';
+      quote = UPPER_QUOTES[quoteIdx];
+      exercises =
+        tier === 'foundation' ? UPPER_FOUNDATION
+          : tier === 'overload' ? UPPER_OVERLOAD
+            : UPPER_ELITE;
+
+    } else if (slot === 1 || slot === 4) {
+      // Lower Body days
+      type = 'lower';
+      splitLabel = 'Lower Body';
+      quote = LOWER_QUOTES[quoteIdx];
+      exercises =
+        tier === 'foundation' ? LOWER_FOUNDATION
+          : tier === 'overload' ? LOWER_OVERLOAD
+            : LOWER_ELITE;
+
+    } else if (slot === 2 || slot === 5) {
+      // Cardio days
       type = 'cardio';
-      if (tier === 'foundation') {
-        exercises = [
-          'Steady Pace Jog: 20 minutes',
-          'Jumping Jacks: 3 sets of 15',
-          'High Knees: 3 sets of 15 per leg',
-          'Plank Hold: 3 sets of 30 seconds'
-        ];
-      } else if (tier === 'overload') {
-        exercises = [
-          'Steady Pace Jog: 24 minutes (+20% duration)',
-          'Jumping Jacks: 3 sets of 18 (+20% volume)',
-          'High Knees: 3 sets of 18 per leg (+20% volume)',
-          'Plank Hold: 3 sets of 36 seconds (+20% duration)'
-        ];
-      } else {
-        exercises = [
-          'HIIT Sprint Interval Run: 8 rounds (30s sprint / 30s walk)',
-          'Burpees: 4 sets of 12 (Elite cardio/strength)',
-          'Mountain Climbers (Fast pace): 4 sets of 25',
-          'Hollow Body Hold: 3 sets of 45 seconds'
-        ];
-      }
-    } else if (dayOfWeekIndex === 1 || dayOfWeekIndex === 4) {
-      type = 'push';
-      if (tier === 'foundation') {
-        exercises = [
-          'Standard Pushups: 3 sets of 10',
-          'Pike Pushups (Shoulders): 3 sets of 8',
-          'Bench Dips: 3 sets of 12',
-          'Plank Shoulder Taps: 3 sets of 12'
-        ];
-      } else if (tier === 'overload') {
-        exercises = [
-          'Standard Pushups: 3 sets of 12 (+20% volume)',
-          'Pike Pushups: 3 sets of 10 (+20% volume)',
-          'Bench Dips: 3 sets of 15 (+20% volume)',
-          'Plank Shoulder Taps: 3 sets of 15 (+20% volume)'
-        ];
-      } else {
-        exercises = [
-          'Decline Pushups (Feet elevated): 4 sets of 10',
-          'Archer Pushups: 3 sets of 6 per side (Chest overload)',
-          'Diamond Pushups (Triceps focus): 3 sets of 12',
-          'Pike Pushups (Slow 3s negatives): 3 sets of 8'
-        ];
-      }
-    } else if (dayOfWeekIndex === 2 || dayOfWeekIndex === 5) {
-      type = 'pull-lower';
-      if (tier === 'foundation') {
-        exercises = [
-          'Air Squats: 3 sets of 15',
-          'Doorframe Rows (or Pullups if available): 3 sets of 8',
-          'Glute Bridges: 3 sets of 15',
-          'Bodyweight Lunges: 3 sets of 10 per leg'
-        ];
-      } else if (tier === 'overload') {
-        exercises = [
-          'Air Squats: 3 sets of 18 (+20% volume)',
-          'Doorframe Rows / Pullups: 3 sets of 10 (+20% volume)',
-          'Glute Bridges: 3 sets of 18 (+20% volume)',
-          'Bodyweight Lunges: 3 sets of 12 per leg (+20% volume)'
-        ];
-      } else {
-        exercises = [
-          'Assisted Pistol Squats: 3 sets of 8 per leg (Leg power)',
-          'Towel Pullups / Bed-sheet Rows: 3 sets of 8 (Grip & pull strength)',
-          'Single-Leg Glute Bridges: 3 sets of 12 per leg (Glute activation)',
-          'Bulgarian Split Squats: 3 sets of 10 per leg'
-        ];
-      }
+      splitLabel = 'Cardio';
+      quote = CARDIO_QUOTES[quoteIdx];
+      exercises =
+        tier === 'foundation' ? CARDIO_FOUNDATION
+          : tier === 'overload' ? CARDIO_OVERLOAD
+            : CARDIO_ELITE;
+
     } else {
+      // Rest day (slot === 6)
       type = 'recovery';
-      if (tier === 'foundation') {
-        exercises = [
-          'Upper Body Static Stretching: 8 minutes',
-          'Lower Body Static Stretching: 8 minutes',
-          'Diaphragmatic Breathing: 5 minutes'
-        ];
-      } else if (tier === 'overload') {
-        exercises = [
-          'Active Yoga Flow for Flexibility: 15 minutes',
-          'Hip & Spine Mobility Exercises: 10 minutes',
-          'Box Breathing (4-4-4-4 rhythm): 5 minutes'
-        ];
-      } else {
-        exercises = [
-          'Full Body Foam Rolling / Tennis Ball Massage: 15 minutes',
-          'Deep Static Stretching Routine: 15 minutes',
-          'Guided Mindfulness Meditation: 10 minutes'
-        ];
-      }
+      splitLabel = 'Rest & Recovery';
+      quote = RECOVERY_QUOTES[quoteIdx];
+      exercises =
+        tier === 'foundation' ? RECOVERY_FOUNDATION
+          : tier === 'overload' ? RECOVERY_OVERLOAD
+            : RECOVERY_ELITE;
     }
-    
-    plan.push({
-      dayNumber: day,
-      type,
-      exercises
-    });
+
+    plan.push({ dayNumber: day, type, splitLabel, exercises, quote });
   }
-  
+
   return plan;
 };
 
