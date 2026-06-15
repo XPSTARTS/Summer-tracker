@@ -58,7 +58,7 @@ export const Fitness: React.FC = () => {
     dispatch({ type: 'TOGGLE_TASK_COMPLETION', payload: { date: selectedDateStr, taskId: 'default-workout' } });
   };
 
-  // ─── diet handlers ─────────────────────────────────────────────
+  // ─── diet handlers Changine the comment so, git will get updated
   const handleToggleDietClean = () =>
     dispatch({ type: 'UPDATE_DIET_AND_HEALTH', payload: { date: selectedDateStr, dietClean: !entry.dietClean } });
 
