@@ -17,19 +17,19 @@ import {
 
 // Colour theme per workout type
 const splitColors: Record<string, { bg: string; text: string; border: string; badge: string }> = {
-  upper:    { bg: 'bg-blue-500/10',   text: 'text-blue-500',   border: 'border-blue-500/15',   badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20' },
-  lower:    { bg: 'bg-violet-500/10', text: 'text-violet-500', border: 'border-violet-500/15', badge: 'bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20' },
-  cardio:   { bg: 'bg-rose-500/10',   text: 'text-rose-500',   border: 'border-rose-500/15',   badge: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20' },
-  recovery: { bg: 'bg-amber-500/10',  text: 'text-amber-500',  border: 'border-amber-500/15',  badge: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20' },
+  upper: { bg: 'bg-blue-500/10', text: 'text-blue-500', border: 'border-blue-500/15', badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20' },
+  lower: { bg: 'bg-violet-500/10', text: 'text-violet-500', border: 'border-violet-500/15', badge: 'bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20' },
+  cardio: { bg: 'bg-rose-500/10', text: 'text-rose-500', border: 'border-rose-500/15', badge: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20' },
+  recovery: { bg: 'bg-amber-500/10', text: 'text-amber-500', border: 'border-amber-500/15', badge: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20' },
 };
 
 export const Fitness: React.FC = () => {
   const { state, dispatch, getWorkoutForDate, getWorkoutDayNumber } = useTracker();
   const [selectedDateStr, setSelectedDateStr] = useState(getTodayDateString());
 
-  const dayNum    = getWorkoutDayNumber(selectedDateStr);
-  const workout   = getWorkoutForDate(selectedDateStr);
-  const colors    = splitColors[workout.type] ?? splitColors.recovery;
+  const dayNum = getWorkoutDayNumber(selectedDateStr);
+  const workout = getWorkoutForDate(selectedDateStr);
+  const colors = splitColors[workout.type] ?? splitColors.recovery;
 
   const entry = state.dayEntries[selectedDateStr] || {
     date: selectedDateStr,
@@ -53,8 +53,8 @@ export const Fitness: React.FC = () => {
   const handleGoToToday = () => setSelectedDateStr(getTodayDateString());
 
   // ─── single workout toggle (uses the default-workout task id) ──
-  const workoutTask  = state.tasks.find(t => t.id === 'default-workout');
-  const workoutDone  = !!(entry.completions['default-workout']);
+  // const workoutTask  = state.tasks.find(t => t.id === 'default-workout');
+  const workoutDone = !!(entry.completions['default-workout']);
   const handleToggleWorkout = () => {
     dispatch({ type: 'TOGGLE_TASK_COMPLETION', payload: { date: selectedDateStr, taskId: 'default-workout' } });
   };
@@ -79,19 +79,19 @@ export const Fitness: React.FC = () => {
   };
 
   // ─── grooming ──────────────────────────────────────────────────
-  const groomingTask      = state.tasks.find(t => t.id === 'default-grooming');
-  const isGroomingScheduled  = groomingTask ? isTaskScheduled(groomingTask, selectedDateStr) : false;
-  const isGroomingCompleted  = groomingTask ? !!entry.completions[groomingTask.id] : false;
+  const groomingTask = state.tasks.find(t => t.id === 'default-grooming');
+  const isGroomingScheduled = groomingTask ? isTaskScheduled(groomingTask, selectedDateStr) : false;
+  const isGroomingCompleted = groomingTask ? !!entry.completions[groomingTask.id] : false;
   const handleToggleGrooming = () => {
     if (groomingTask)
       dispatch({ type: 'TOGGLE_TASK_COMPLETION', payload: { date: selectedDateStr, taskId: groomingTask.id } });
   };
 
   // ─── misc ──────────────────────────────────────────────────────
-  const waterTarget     = 3000;
-  const calorieTarget   = 2300;
-  const waterPercent    = Math.min(100, (entry.waterIntake / waterTarget) * 100);
-  const caloriePercent  = Math.min(100, (entry.calorieIntake / calorieTarget) * 100);
+  const waterTarget = 3000;
+  const calorieTarget = 2300;
+  const waterPercent = Math.min(100, (entry.waterIntake / waterTarget) * 100);
+  const caloriePercent = Math.min(100, (entry.calorieIntake / calorieTarget) * 100);
 
   const formattedDate = new Date(selectedDateStr).toLocaleDateString(undefined, {
     weekday: 'long', month: 'short', day: 'numeric', year: 'numeric',
@@ -99,8 +99,8 @@ export const Fitness: React.FC = () => {
 
   const tierLabel =
     dayNum <= 30 ? 'Foundation Tier'
-    : dayNum <= 60 ? 'Overload Tier'
-    : 'Elite Tier';
+      : dayNum <= 60 ? 'Overload Tier'
+        : 'Elite Tier';
 
   return (
     <div className="space-y-8">
@@ -187,11 +187,10 @@ export const Fitness: React.FC = () => {
           {/* Single workout completion toggle */}
           <div
             onClick={handleToggleWorkout}
-            className={`mt-auto flex items-center gap-4 p-4 rounded-2xl border cursor-pointer transition-all duration-200 ${
-              workoutDone
+            className={`mt-auto flex items-center gap-4 p-4 rounded-2xl border cursor-pointer transition-all duration-200 ${workoutDone
                 ? `${colors.bg} ${colors.border} ${colors.text}`
                 : 'bg-zinc-50 dark:bg-zinc-800/20 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800/50'
-            }`}
+              }`}
           >
             <div className="flex-shrink-0">
               {workoutDone
@@ -253,8 +252,8 @@ export const Fitness: React.FC = () => {
                 <div className="bg-cyan-500 h-full rounded-full transition-all duration-350" style={{ width: `${waterPercent}%` }} />
               </div>
               <div className="grid grid-cols-3 gap-2">
-                <button onClick={() => handleUpdateWater(250)}  className="py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all cursor-pointer">+250ml</button>
-                <button onClick={() => handleUpdateWater(500)}  className="py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all cursor-pointer">+500ml</button>
+                <button onClick={() => handleUpdateWater(250)} className="py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all cursor-pointer">+250ml</button>
+                <button onClick={() => handleUpdateWater(500)} className="py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-all cursor-pointer">+500ml</button>
                 <button onClick={() => handleUpdateWater(-250)} disabled={entry.waterIntake <= 0} className="py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-bold hover:bg-zinc-50 dark:hover:bg-zinc-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer">-250ml</button>
               </div>
             </div>
@@ -301,11 +300,10 @@ export const Fitness: React.FC = () => {
             {isGroomingScheduled ? (
               <div
                 onClick={handleToggleGrooming}
-                className={`flex items-center gap-4 p-4 rounded-2xl border cursor-pointer transition-all duration-200 ${
-                  isGroomingCompleted
+                className={`flex items-center gap-4 p-4 rounded-2xl border cursor-pointer transition-all duration-200 ${isGroomingCompleted
                     ? 'bg-purple-500/5 border-purple-500/20 text-purple-600 dark:text-purple-400'
                     : 'bg-zinc-50 dark:bg-zinc-850 border-zinc-100 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
-                }`}
+                  }`}
               >
                 <div>
                   {isGroomingCompleted
