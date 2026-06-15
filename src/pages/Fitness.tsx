@@ -53,7 +53,6 @@ export const Fitness: React.FC = () => {
   const handleGoToToday = () => setSelectedDateStr(getTodayDateString());
 
   // ─── single workout toggle (uses the default-workout task id) ──
-  // const workoutTask  = state.tasks.find(t => t.id === 'default-workout');
   const workoutDone = !!(entry.completions['default-workout']);
   const handleToggleWorkout = () => {
     dispatch({ type: 'TOGGLE_TASK_COMPLETION', payload: { date: selectedDateStr, taskId: 'default-workout' } });
@@ -188,8 +187,8 @@ export const Fitness: React.FC = () => {
           <div
             onClick={handleToggleWorkout}
             className={`mt-auto flex items-center gap-4 p-4 rounded-2xl border cursor-pointer transition-all duration-200 ${workoutDone
-                ? `${colors.bg} ${colors.border} ${colors.text}`
-                : 'bg-zinc-50 dark:bg-zinc-800/20 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800/50'
+              ? `${colors.bg} ${colors.border} ${colors.text}`
+              : 'bg-zinc-50 dark:bg-zinc-800/20 border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800/50'
               }`}
           >
             <div className="flex-shrink-0">
@@ -301,8 +300,8 @@ export const Fitness: React.FC = () => {
               <div
                 onClick={handleToggleGrooming}
                 className={`flex items-center gap-4 p-4 rounded-2xl border cursor-pointer transition-all duration-200 ${isGroomingCompleted
-                    ? 'bg-purple-500/5 border-purple-500/20 text-purple-600 dark:text-purple-400'
-                    : 'bg-zinc-50 dark:bg-zinc-850 border-zinc-100 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                  ? 'bg-purple-500/5 border-purple-500/20 text-purple-600 dark:text-purple-400'
+                  : 'bg-zinc-50 dark:bg-zinc-850 border-zinc-100 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                   }`}
               >
                 <div>
